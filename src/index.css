@@ -1,0 +1,96 @@
+@import "tailwindcss";
+body.light {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+body.dark {
+  background-color: #111827;
+  color: #f3f4f6;
+  
+}
+body.dark .home-title {
+  color: #f3f4f6;
+}
+
+body.dark .home-subtitle {
+  color: #9ca3af;
+}
+
+
+body.dark nav {
+  background-color: #1f2937 !important;
+}
+
+body.dark nav a,
+body.dark nav span {
+  color: #f3f4f6;
+}
+
+body.dark .card,
+body.dark .details-card,
+body.dark .profile-card,
+body.dark .trip-card,
+body.dark .stat-card,
+body.dark .mini-card {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #f3f4f6;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.page-content {
+  padding-top: 64px;
+}
+
+@media (max-width: 768px) {
+  .trip-planner-container,
+  .auth-container,
+  .profile-container,
+  .my-trips-container,
+  .favorites-container,
+  .details-container {
+    padding: 12px;
+  }
+    .page-content {
+    padding-top: 120px;
+  }
+  }
+  
+body.dark .filters-panel {
+  background: #1f2937;
+  border-color: #374151;
+}
+
+body.dark .filters-panel select {
+  background-color: #111827;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+body.dark .search-row input {
+  background-color: #111827;
+  color: #f3f4f6;
+  border-color: #374151;
+}
+
+body.dark .filter-toggle-btn {
+  background: #111827;
+  color: #ff5722;
+}
+
+body.dark .clear-filters-btn {
+  background: #374151;
+  color: #f3f4f6;
+}
+
+body.dark .navbar-brand {
+  color: #ff5722;
+}

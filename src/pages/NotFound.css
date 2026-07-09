@@ -1,0 +1,47 @@
+.not-found {
+  max-width: 500px;
+  margin: 100px auto;
+  text-align: center;
+  padding: 20px;
+}
+
+.not-found h1 {
+  font-size: 80px;
+  color: #ff5722;
+  margin: 0;
+}
+
+.not-found h2 {
+  color: #111827;
+  margin: 8px 0;
+}
+
+.not-found p {
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.not-found-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 12px 28px;
+  border-radius: 999px;
+  background: #ff5722;
+  color: white;
+  font-weight: 600;
+}
+
+.not-found-btn:hover {
+  background: #e64a19;
+}
+
+@media (max-width: 600px) {
+  .not-found {
+    margin: 60px auto;
+    padding: 16px;
+  }
+
+  .not-found h1 {
+    font-size: 60px;
+  }
+}

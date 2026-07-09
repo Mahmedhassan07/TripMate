@@ -1,0 +1,196 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 32px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  font-family: "Poppins", sans-serif;
+  flex-wrap: wrap;
+  gap: 12px;
+}   
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+}
+
+.navbar-logo {
+  width: 65px;
+  height: 60px;
+}
+
+.navbar-brand {
+  font-size: 22px;
+  font-weight: 700;
+  color: #ff5722;
+}
+
+.navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  flex-wrap: wrap;
+}
+
+.navbar-links a {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 500;
+  font-size: 15px;
+  transition: color 0.2s ease;
+}
+
+.navbar-links a.active {
+  color: #ff5722;
+  font-weight: bold; /* Optional: makes the active link pop more */
+}
+
+.navbar-links a:hover {
+  color: #ff5722;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.navbar-greeting {
+  font-weight: 500;
+  color: #374151;
+  font-size: 14px;
+}
+
+.theme-toggle {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.nav-link-plain {
+  text-decoration: none;
+  color: #374151;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.nav-link-plain:hover {
+  color: #ff5722;
+}
+
+.nav-btn {
+  text-decoration: none;
+  padding: 9px 20px;
+  border-radius: 999px;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.register-btn {
+  background: #ff5722;  
+  color: white;
+}
+
+.register-btn:hover {
+  background: #e64a19;
+}
+
+.login-btn {
+  background: #ff5722;
+  color: #ffffff;   
+  border: 1px solid #ff5722;
+}
+
+.login-btn:hover {
+  background: #ff5722;
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar-links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  } 
+
+  .navbar-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+.theme-switch {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  border-radius: 999px;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease;
+}
+
+.theme-switch.dark {
+  background: #1f2937;
+}
+
+.switch-circle {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.theme-switch.dark .switch-circle {
+  transform: translateX(26px);
+}
+.theme-switch {
+  position: relative;
+  width: 52px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1.5px solid #94a3b8;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+  display: flex;    
+  align-items: center;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.theme-switch.dark {
+  background: #1f2937;
+  border-color: #4b5563;
+}

@@ -1,0 +1,55 @@
+.home-hero {
+  max-width: 700px;
+  margin: 80px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.home-title {
+  font-size: 40px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.home-subtitle {
+  font-size: 17px;
+  color: #6b7280;
+  line-height: 1.6;
+  margin-bottom: 32px;
+}
+
+.home-cta-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 14px 32px;
+  border-radius: 999px;
+  background: #ff5722;
+  color: white;
+  font-weight: 600;
+  font-size: 16px;
+  font-family: "Poppins", sans-serif;
+  transition: 0.2s ease;
+}
+
+.home-cta-btn:hover {
+  background: #e64a19;
+}
+
+@media (max-width: 600px) {
+  .home-hero {
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 20px;
+  text-align: center;
+  }
+
+  .home-title {
+    font-size: 28px;
+  }
+
+  .home-subtitle {
+    font-size: 15px;
+  }
+}

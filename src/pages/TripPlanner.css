@@ -1,0 +1,34 @@
+.trip-planner-container {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+.trip-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trip-form input,
+.trip-form textarea {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.trip-form button {
+  margin-top: 10px;
+  padding: 10px;
+  background: #ff5722;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .trip-form input,
+  .trip-form textarea {
+    font-size: 16px; /* prevents iOS auto-zoom on input focus */
+  }
+}
