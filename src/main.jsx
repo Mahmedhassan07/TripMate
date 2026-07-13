@@ -6,14 +6,17 @@ import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import { ThemeProvider } from './context/ThemeContext'
 import { FavoritesProvider } from './context/FavoritesContext.jsx'
+import { TripsProvider } from './context/TripsContext.jsx'
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <ThemeProvider>
       <AuthProvider>
         <FavoritesProvider>
+          <TripsProvider>
         <StrictMode>
           <App />
         </StrictMode>
+        </TripsProvider>
         </FavoritesProvider>
       </AuthProvider>
     </ThemeProvider>

@@ -94,3 +94,12 @@ body.dark .clear-filters-btn {
 body.dark .navbar-brand {
   color: #ff5722;
 }
+.page-content {
+  padding-top: 64px;
+}
+
+@media (max-width: 768px) {
+  .page-content {
+    padding-top: 60px;
+  }
+}

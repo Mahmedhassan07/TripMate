@@ -1,13 +1,15 @@
 import { useState } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 import { useAuth } from "../context/AuthContext";
+import { useTrips } from "../context/TripsContext";
 import "./Profile.css";
+import { useFavorites } from "../context/FavoritesContext";
 import TripTicket from "../components/common/TripTicket";
 
 function Profile() {
   const { currentUser, updateUser } = useAuth();
-  const [favorites] = useLocalStorage("favorites", []);
-  const [trips] = useLocalStorage("trips", []);
+  const { trips } = useTrips();
+  const { favorites } = useFavorites();
 
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({

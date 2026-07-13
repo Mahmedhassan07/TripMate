@@ -1,15 +1,19 @@
 import { useParams } from "react-router-dom";
 import useFetch from "../hooks/useFetch";
+import Loader from "../components/common/Loader";
 import "./DestinationDetails.css";
 
 function DestinationDetails() {
   const { id } = useParams();
-  const { data: destination, loading, error } = useFetch(
-    `http://localhost:5000/destinations/${id}`
+  const { data: destinations, loading, error } = useFetch(
+    "https://6a4f9525f45d5352b6119f2d.mockapi.io/destinations"
   );
 
+  const destination = destinations.find((d) => String(d.id) === String(id));
+
   if (loading) {
-    return <h2 style={{ padding: "20px" }}>Loading destination...</h2>;
+  return <Loader text="Loading destination..." />;
+
   }
 
   if (error || !destination) {

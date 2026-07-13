@@ -1,56 +1,137 @@
 .card {
-  border: 1px solid #ddd;
-  padding: 15px;
-  width: 220px;
+  border: 1px solid #eee;
   border-radius: 12px;
   background-color: white;
-  transition: 0.3s ease;
+  transition: box-shadow 0.3s ease;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
 }
 
 .card:hover {
-  transform: translateY(-3px);
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
 
-.card h3 {
-  margin: 0;
-}
-
-.card p {
-  color: gray;
-}
-
-.card a {
-  text-decoration: none;
-  color: blue;
+.card-image-wrapper {
+  position: relative;
+  overflow: hidden;
 }
 
 .card-image {
   width: 100%;
-  height: 190px;
+  height: 200px;
   object-fit: cover;
-  border-radius: 8px;
+  display: block;
+  transition: transform 0.3s ease;
 }
 
-.card-footer {
+.card:hover .card-image {
+  transform: scale(1.08);
+}
+
+.location-badge {
+  position: absolute;
+  top: 12px;
+  left: px;
   display: flex;
   align-items: center;
+  gap: 5px;
+  background: white;
+  padding: 5px 10px;
+  border-radius: px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.card-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-body h3 {
+  margin: 0 0 8px 0;
+  font-size: 17px;
+  color: #111827;
+}
+
+.card-description {
+  color: #6b7280;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0 0 14px 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-divider {
+  height: 1px;
+  background: #f0f0f0;
+  margin-bottom: 14px;
+}
+
+.card-price-row {
+  display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  margin-top: 10px;
+  margin-top: auto;
+}
+
+.price-label {
+  display: block;
+  font-size: 11px;
+  color: #9ca3af;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 2px;
+}
+
+.price-value {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #63ab45;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
 .favorite-icon {
   cursor: pointer;
-  order: 2;
 }
 
-.card-footer a {
-  order: 1;
+.view-details-btn {
+  display: inline-block;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: white;
+  color: #ff5722;
+  border: 2px solid #ff5722;
+  font-weight: 600;
+  font-size: 13px;
+  font-family: "Poppins", sans-serif;
+  transition: 0.2s ease;
+  white-space: nowrap;
+}
+
+.view-details-btn:hover {
+  background: #ff5722;
+  color: white;
 }
 
 @media (max-width: 600px) {
   .card-image {
-    height: 150px;
+    height: 160px;
   }
 }

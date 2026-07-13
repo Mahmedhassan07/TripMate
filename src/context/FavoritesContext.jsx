@@ -1,16 +1,28 @@
 import { createContext, useContext, useState, useEffect } from "react";
+import { useAuth } from "./AuthContext";
 
 const FavoritesContext = createContext();
 
 export function FavoritesProvider({ children }) {
-  const [favorites, setFavorites] = useState(() => {
-    const stored = localStorage.getItem("favorites");
-    return stored ? JSON.parse(stored) : [];
-  });
+  const { currentUser } = useAuth();
+  const storageKey = currentUser ? `favorites_${currentUser.id}` : null;
+
+  const [favorites, setFavorites] = useState([]);
 
   useEffect(() => {
-    localStorage.setItem("favorites", JSON.stringify(favorites));
-  }, [favorites]);
+    if (!storageKey) {
+      setFavorites([]);
+      return;
+    }
+    const stored = localStorage.getItem(storageKey);
+    setFavorites(stored ? JSON.parse(stored) : []);
+  }, [storageKey]);
+
+  useEffect(() => {
+    if (storageKey) {
+      localStorage.setItem(storageKey, JSON.stringify(favorites));
+    }
+  }, [favorites, storageKey]);
 
   const isFavorite = (id) => favorites.some((fav) => fav.id === id);
 

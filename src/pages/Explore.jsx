@@ -2,12 +2,13 @@ import { useState, useMemo } from "react";
 import useFetch from "../hooks/useFetch";
 import useDebounce from "../hooks/useDebounce";
 import DestinationCard from "../components/destination/DestinationCard";
+import Loader from "../components/common/Loader";
 import "./Explore.css";
 
 function Explore() {
-  const { data: destinations, loading, error, refetch } = useFetch(
-    "http://localhost:5000/destinations"
-  );
+const { data: destinations, loading, error, refetch } = useFetch(
+  "https://6a4f9525f45d5352b6119f2d.mockapi.io/destinations"
+);
 
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebounce(search, 500);
@@ -54,7 +55,7 @@ function Explore() {
   };
 
   if (loading) {
-    return <h2 style={{ padding: "20px" }}>Loading destinations...</h2>;
+    return <Loader text="Loading destinations..." />;
   }
 
   if (error) {

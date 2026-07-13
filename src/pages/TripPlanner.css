@@ -1,34 +1,106 @@
 .trip-planner-container {
-  max-width: 500px;
+  max-width: 950px;
   margin: 30px auto;
   padding: 20px;
 }
 
-.trip-form {
+.trip-planner-container h1 {
+  margin-bottom: 20px;
+}
+
+.trip-form-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
 }
 
-.trip-form input,
-.trip-form textarea {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+.trip-form-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
-.trip-form button {
-  margin-top: 10px;
-  padding: 10px;
+.field-box {
+  flex: 1;
+  min-width: 140px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  transition: border-color 0.2s ease;
+}
+
+.field-box:focus-within {
+  border-color: #ff5722;
+}
+
+.field-box-wide {
+  flex: 2;
+  min-width: 260px;
+}
+
+.field-box label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 4px;
+}
+
+.field-box input,
+.field-box textarea {
+  border: none;
+  outline: none;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
+  color: #111827;
+  padding: 0;
+  resize: none;
+}
+
+.trip-form-footer {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.search-btn {
+  padding: 12px 32px;
+  border-radius: 999px;
+  border: none;
   background: #ff5722;
   color: white;
-  border: none;
-  border-radius: 6px;
+  font-weight: 600;
+  font-size: 15px;
+  font-family: "Poppins", sans-serif;
   cursor: pointer;
+  transition: 0.2s ease;
 }
-@media (max-width: 600px) {
-  .trip-form input,
-  .trip-form textarea {
-    font-size: 16px; /* prevents iOS auto-zoom on input focus */
+
+.search-btn:hover {
+  background: #e64a19;
+}
+
+@media (max-width: 700px) {
+  .trip-form-row {
+    flex-direction: column;
+  }
+
+  .field-box,
+  .field-box-wide {
+    min-width: 100%;
+  }
+
+  .trip-form-footer {
+    justify-content: stretch;
+  }
+
+  .search-btn {
+    width: 100%;
   }
 }

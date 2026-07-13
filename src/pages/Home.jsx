@@ -12,8 +12,9 @@ function Home() {
         your bookings seamlessly — all in one place.
       </p>
       <Link to="/trip-planner" className="home-cta-btn">
-        Start Planning 
+              Start Planning 
       </Link>
+      <Link to="/Explore" className="explore-cta-btn">Explore</Link>
     </div>
   );
 }

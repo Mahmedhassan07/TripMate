@@ -1,11 +1,12 @@
 import { useState } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 import useFetch from "../hooks/useFetch";
+import { useTrips } from "../context/TripsContext";
 import "./MyTrips.css";
 
 function MyTrips() {
-  const [trips, setTrips] = useLocalStorage("trips", []);
-  const { data: destinations } = useFetch("http://localhost:5000/destinations");
+  const { trips, updateTrip, deleteTrip } = useTrips();
+const { data: destinations } = useFetch("https://6a4f9525f45d5352b6119f2d.mockapi.io/destinations");
   const [editingId, setEditingId] = useState(null);
   const [editForm, setEditForm] = useState({});
 
@@ -24,12 +25,11 @@ function MyTrips() {
     return days > 0 ? days : null;
   };
 
-  const handleDelete = (id) => {
-    const confirmed = window.confirm("Delete this trip?");
-    if (!confirmed) return;
-    setTrips(trips.filter((trip) => trip.id !== id));
-  };
-
+const handleDelete = (id) => {
+  const confirmed = window.confirm("Delete this trip?");
+  if (!confirmed) return;
+  deleteTrip(id);
+};
   const startEdit = (trip) => {
     setEditingId(trip.id);
     setEditForm(trip);
@@ -44,11 +44,11 @@ function MyTrips() {
     setEditForm({ ...editForm, [e.target.name]: e.target.value });
   };
 
-  const saveEdit = () => {
-    setTrips(trips.map((trip) => (trip.id === editingId ? editForm : trip)));
-    setEditingId(null);
-    setEditForm({});
-  };
+const saveEdit = () => {
+  updateTrip(editForm);
+  setEditingId(null);
+  setEditForm({});
+};
 
   if (trips.length === 0) {
     return (
